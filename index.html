@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#11131a">
+  <meta name="description" content="My Week: agenda, entrenamiento, hábitos y progreso personal.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <title>My Week</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">MW</div>
+        <div><strong>My Week</strong><small>Tu semana, bajo control</small></div>
+      </div>
+      <button class="icon-btn" id="themeToggle" aria-label="Cambiar tema" title="Cambiar tema">◐</button>
+    </header>
+
+    <main>
+      <section class="view active" id="view-home">
+        <div class="greeting">
+          <div><p class="eyebrow" id="todayLabel">TU PLAN</p><h1 id="homeTitle">Hoy, paso a paso.</h1><p class="muted" id="homeSubtitle">Una semana equilibrada se construye con constancia.</p></div>
+          <div class="week-chip" id="weekChip">SEMANA A</div>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card"><span class="stat-icon">✓</span><span class="stat-value" id="todayProgress">0/5</span><span class="stat-label">Hábitos de hoy</span></article>
+          <article class="stat-card"><span class="stat-icon">🏀</span><span class="stat-value">3 días</span><span class="stat-label">Básquet / semana</span></article>
+          <article class="stat-card"><span class="stat-icon">🏋</span><span class="stat-value">2 días</span><span class="stat-label">Fuerza / semana</span></article>
+        </div>
+        <section class="panel">
+          <div class="section-head"><div><p class="eyebrow">AGENDA</p><h2>Vista semanal</h2></div><button class="text-btn" data-nav="agenda">Ver agenda →</button></div>
+          <div class="week-strip" id="weekStrip"></div>
+        </section>
+        <section class="panel">
+          <div class="section-head"><div><p class="eyebrow">SIGUIENTE ACTIVIDAD</p><h2 id="nextTitle">Tu día</h2></div><span class="tag" id="nextTag">PLAN</span></div>
+          <div id="nextActivity" class="next-activity"></div>
+        </section>
+        <section class="panel">
+          <div class="section-head"><div><p class="eyebrow">CONSTANCIA</p><h2>Esta semana</h2></div><button class="text-btn" data-nav="stats">Estadísticas →</button></div>
+          <div class="progress-row"><span>Hábitos registrados</span><strong id="homeHabitTotal">0%</strong></div>
+          <div class="progress"><span id="homeHabitBar"></span></div>
+          <div class="progress-row"><span>Entrenamientos registrados</span><strong id="homeWorkoutTotal">0/5</strong></div>
+          <div class="progress"><span id="homeWorkoutBar"></span></div>
+        </section>
+      </section>
+
+      <section class="view" id="view-agenda">
+        <div class="page-heading"><p class="eyebrow">PLANIFICACIÓN</p><h1>Agenda semanal</h1><p class="muted">Selecciona un día para consultar horarios y completar actividades.</p></div>
+        <div class="week-strip large" id="agendaWeekStrip"></div>
+        <div class="panel">
+          <div class="section-head"><div><p class="eyebrow" id="agendaDayName">LUNES</p><h2 id="agendaDayType">Básquet</h2></div><span class="tag" id="agendaDayTag">18:30–19:30</span></div>
+          <div id="agendaList" class="agenda-list"></div>
+        </div>
+        <div class="panel">
+          <div class="section-head"><div><p class="eyebrow">HÁBITOS</p><h2>Seguimiento diario</h2></div><span class="counter" id="habitCounter">0/5</span></div>
+          <div id="habitList" class="check-list"></div>
+          <button class="btn btn-quiet full" id="resetDay">Reiniciar hábitos de este día</button>
+        </div>
+        <div class="panel" id="workoutPanel" hidden>
+          <div class="section-head"><div><p class="eyebrow">FUERZA · SEMANA <span id="workoutWeekLabel">A</span></p><h2 id="workoutTitle">Entrenamiento</h2></div><span class="tag" id="workoutTime"></span></div>
+          <div id="exerciseList" class="exercise-list"></div>
+          <p class="note">Marca cada ejercicio al terminarlo. Mantén la técnica y los descansos; no entrenes al fallo.</p>
+          <button class="btn btn-quiet full" id="completeStrength">Registrar sesión de fuerza</button>
+        </div>
+        <div class="panel" id="basketPanel" hidden>
+          <div class="section-head"><div><p class="eyebrow">BALONCESTO</p><h2>Sesión de práctica</h2></div><span class="tag">18:30–19:30</span></div>
+          <label class="field-label" for="basketNote">Observaciones de la sesión</label>
+          <textarea id="basketNote" rows="3" placeholder="Ej. control de balón, tiro, sensaciones..."></textarea>
+          <button class="btn full" id="completeBasket">Guardar sesión de básquet</button>
+        </div>
+        <div class="panel">
+          <div class="section-head"><div><p class="eyebrow">NOTAS</p><h2>Observaciones del día</h2></div></div>
+          <textarea id="dayNote" rows="3" placeholder="Pendientes, energía, ajustes o ideas..."></textarea>
+          <button class="btn btn-quiet full" id="saveDayNote">Guardar observaciones</button>
+        </div>
+      </section>
+
+      <section class="view" id="view-training">
+        <div class="page-heading"><p class="eyebrow">ENTRENAMIENTO</p><h1>Fuerza A / B</h1><p class="muted">Alterna el plan semanal y conserva tu historial.</p></div>
+        <div class="segmented" id="weekSelector"><button class="selected" data-week="A">Semana A</button><button data-week="B">Semana B</button></div>
+        <div class="panel">
+          <div class="section-head"><div><p class="eyebrow">MIÉRCOLES · 17:35–18:20</p><h2 id="wedWorkoutTitle">Torso dominante</h2></div><span class="tag">45 min</span></div>
+          <div id="wedWorkout"></div>
+        </div>
+        <div class="panel">
+          <div class="section-head"><div><p class="eyebrow">SÁBADO · 10:00–10:50</p><h2 id="satWorkoutTitle">Piernas dominante</h2></div><span class="tag">50 min</span></div>
+          <div id="satWorkout"></div>
+        </div>
+        <div class="panel">
+          <div class="section-head"><div><p class="eyebrow">CRITERIOS</p><h2>Entrena con control</h2></div></div>
+          <ul class="plain-list">
+            <li>Descanso entre series: 90–120 segundos.</li>
+            <li>Deja 2–3 repeticiones posibles al terminar cada serie.</li>
+            <li>Prioriza la técnica; no entrenes al fallo.</li>
+            <li>Si aparece dolor, detén ese ejercicio y sigue las indicaciones de tu fisioterapeuta.</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <div class="section-head"><div><p class="eyebrow">HISTORIAL</p><h2>Sesiones registradas</h2></div></div>
+          <div id="strengthHistory" class="history-list"></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-habits">
+        <div class="page-heading"><p class="eyebrow">HÁBITOS Y BIENESTAR</p><h1>Mi progreso</h1><p class="muted">Registra lo que haces sin buscar una semana perfecta.</p></div>
+        <div class="panel">
+          <div class="section-head"><div><p class="eyebrow">CELULAR</p><h2>Tiempo de pantalla</h2></div><span class="tag">Registro manual</span></div>
+          <p class="muted small">Consulta el dato en Bienestar digital de Android e introdúcelo aquí.</p>
+          <div class="form-grid">
+            <label>Fecha<input type="date" id="screenDate"></label>
+            <label>Horas de uso<input type="number" id="screenHours" min="0" max="24" step=".25" placeholder="Ej. 5.5"></label>
+          </div>
+          <label class="field-label" for="screenNote">Nota (opcional)</label><input id="screenNote" placeholder="¿Qué te hizo usar el celular?">
+          <button class="btn full" id="saveScreen">Guardar registro</button>
+          <div id="screenHistory" class="history-list"></div>
+        </div>
+        <div class="panel">
+          <div class="section-head"><div><p class="eyebrow">REGISTRO PERSONAL</p><h2>Molestias y sensaciones</h2></div></div>
+          <p class="muted small">Registra dónde sentiste molestias, cuándo aparecieron y qué actividad estabas realizando. Este registro no diagnostica lesiones.</p>
+          <div class="form-grid">
+            <label>Fecha<input type="date" id="symptomDate"></label>
+            <label>Zona<input id="symptomArea" placeholder="Ej. rodilla"></label>
+            <label>Intensidad percibida<select id="symptomLevel"><option value="Leve">Leve</option><option value="Moderada">Moderada</option><option value="Intensa">Intensa</option></select></label>
+            <label>Actividad<input id="symptomActivity" placeholder="Ej. sentadilla"></label>
+          </div>
+          <label class="field-label" for="symptomNote">Descripción</label><textarea id="symptomNote" rows="3" placeholder="Qué notaste, cuánto duró y qué hiciste después..."></textarea>
+          <button class="btn full" id="saveSymptom">Guardar registro</button>
+          <div id="symptomHistory" class="history-list"></div>
+        </div>
+        <div class="panel">
+          <div class="section-head"><div><p class="eyebrow">EXPLICACIÓN</p><h2>Cómo se forman los hábitos</h2></div></div>
+          <p>Una señal estable puede facilitar una conducta repetida. Por ejemplo, después de almorzar puedes iniciar tu primer bloque de estudio. Repetir la secuencia en un contexto similar ayuda a automatizarla con el tiempo.</p>
+          <p class="muted small">No existe un plazo universal de 21 días. La formación de hábitos varía según la persona y la conducta.</p>
+        </div>
+      </section>
+
+      <section class="view" id="view-stats">
+        <div class="page-heading"><p class="eyebrow">DATOS Y CONSTANCIA</p><h1>Estadísticas</h1><p class="muted">Una referencia para ajustar el plan, no una calificación.</p></div>
+        <div class="stats-grid">
+          <article class="stat-card"><span class="stat-icon">✓</span><span class="stat-value" id="statHabits">0%</span><span class="stat-label">Hábitos esta semana</span></article>
+          <article class="stat-card"><span class="stat-icon">🏀</span><span class="stat-value" id="statBasket">0/3</span><span class="stat-label">Básquet registrado</span></article>
+          <article class="stat-card"><span class="stat-icon">🏋</span><span class="stat-value" id="statStrength">0/2</span><span class="stat-label">Fuerza registrada</span></article>
+        </div>
+        <div class="panel"><div class="section-head"><div><p class="eyebrow">ÚLTIMOS 7 DÍAS</p><h2>Hábitos por día</h2></div></div><div id="weeklyBars" class="bar-chart"></div></div>
+        <div class="panel"><div class="section-head"><div><p class="eyebrow">BALANCE</p><h2>Recordatorios útiles</h2></div></div>
+          <ul class="plain-list"><li>El descanso también forma parte del entrenamiento.</li><li>La constancia se mide por la tendencia, no por un día aislado.</li><li>Si una semana se complica, retoma el plan sin intentar recuperar todo de golpe.</li></ul>
+        </div>
+      </section>
+
+      <section class="view" id="view-settings">
+        <div class="page-heading"><p class="eyebrow">PREFERENCIAS</p><h1>Ajustes</h1><p class="muted">Tema, recordatorios y tus datos locales.</p></div>
+        <div class="panel">
+          <div class="section-head"><div><p class="eyebrow">APARIENCIA</p><h2>Tema</h2></div></div>
+          <div class="segmented" id="themeSelector"><button data-theme="system">Sistema</button><button data-theme="light">Claro</button><button data-theme="dark">Oscuro</button></div>
+        </div>
+        <div class="panel">
+          <div class="section-head"><div><p class="eyebrow">NOTIFICACIONES</p><h2>Recordatorios</h2></div></div>
+          <p class="muted small">Puedes crear avisos para estudiar, entrenar o desconectarte. En esta versión, las notificaciones programadas dependen de que la app esté abierta o vuelva a abrirse; el navegador puede limitar avisos en segundo plano.</p>
+          <button class="btn btn-quiet full" id="notificationPermission">Permitir notificaciones</button>
+          <div class="form-grid">
+            <label>Nombre<input id="reminderName" placeholder="Ej. Preparar mochila"></label>
+            <label>Hora<input id="reminderTime" type="time" value="21:15"></label>
+          </div>
+          <label class="field-label" for="reminderDays">Días</label>
+          <div class="day-picks" id="reminderDays">
+            <label><input type="checkbox" value="1" checked>L</label><label><input type="checkbox" value="2" checked>M</label><label><input type="checkbox" value="3" checked>X</label><label><input type="checkbox" value="4" checked>J</label><label><input type="checkbox" value="5" checked>V</label><label><input type="checkbox" value="6">S</label><label><input type="checkbox" value="0">D</label>
+          </div>
+          <button class="btn full" id="addReminder">Añadir recordatorio</button>
+          <div id="reminderList" class="history-list"></div>
+        </div>
+        <div class="panel">
+          <div class="section-head"><div><p class="eyebrow">COPIA DE SEGURIDAD</p><h2>Tus datos</h2></div></div>
+          <p class="muted small">Los datos se guardan en este dispositivo. Exporta una copia para conservarla o transferirla.</p>
+          <button class="btn full" id="exportData">Exportar respaldo JSON</button>
+          <label class="btn btn-quiet full file-label">Importar respaldo JSON<input type="file" id="importData" accept="application/json"></label>
+          <button class="text-btn danger" id="clearData">Borrar todos los datos locales</button>
+        </div>
+        <div class="panel">
+          <p class="eyebrow">ACERCA DE</p><h2>My Week · Versión 1.0</h2>
+          <p class="muted small">Aplicación personal. No requiere cuenta ni envía tus registros a un servidor.</p>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Navegación principal">
+      <button class="nav-item active" data-view="home"><span>⌂</span><small>Inicio</small></button>
+      <button class="nav-item" data-view="agenda"><span>▦</span><small>Agenda</small></button>
+      <button class="nav-item" data-view="training"><span>✣</span><small>Fuerza</small></button>
+      <button class="nav-item" data-view="habits"><span>◷</span><small>Hábitos</small></button>
+      <button class="nav-item" data-view="stats"><span>▥</span><small>Progreso</small></button>
+      <button class="nav-item" data-view="settings"><span>⚙</span><small>Ajustes</small></button>
+    </nav>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
